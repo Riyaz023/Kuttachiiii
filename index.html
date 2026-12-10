@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>A Birthday Surprise</title>
+  <meta name="theme-color" content="#050506" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body data-theme="dark">
+
+  <!-- Every page is a full-screen "slide". Only one is visible at a time (see site.js). -->
+  <main id="stage" data-fx="zoom" data-dir="1">
+
+    <!-- 01 · A Special Surprise -->
+    <section class="page p1" data-title="A Special Surprise" data-scene="gold" aria-label="Page 1">
+      <div class="bg"></div><canvas class="fx"></canvas>
+      <div class="content center">
+        <span class="gline"></span>
+        <h1 class="big" data-split="words" style="--base:.9s">Someone Special<br>Has A Special Day...</h1>
+        <button class="cta" id="open" type="button"><span>Open Your Surprise</span></button>
+      </div>
+    </section>
+
+    <!-- 02 · The Special Person -->
+    <section class="page p2" data-title="The Special Person" data-scene="hearts" aria-label="Page 2">
+      <div class="bg"></div><canvas class="fx"></canvas>
+      <div class="content split">
+        <div class="arch-wrap rv" style="--d:.5s">
+          <div class="arch-ring"></div>
+          <figure class="ph arch"><img src="assets/portrait.jpeg" alt="The birthday star, smiling in a pink hijab" draggable="false" /></figure>
+        </div>
+        <div class="copy">
+          <h2 class="big script-lg" data-split="words" style="--base:1.4s">Today Is<br>All About You!</h2>
+          <p class="lede rv" style="--d:2.6s">Even the night sky dressed up for this moment.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · A Beautiful Beginning -->
+    <section class="page p3" data-title="A Beautiful Beginning" data-scene="flowers" aria-label="Page 3">
+      <div class="bg"></div><canvas class="fx"></canvas>
+      <div class="content split rev">
+        <div class="copy">
+          <p class="script rv" style="--d:.5s">Once upon a morning...</p>
+          <h2 class="big" data-split="words" style="--base:1s">A Beautiful<br>Beginning</h2>
+          <p class="lede rv" style="--d:2.4s">The world gained a little more light, a little more warmth and a lot more kindness the day you arrived.</p>
+          <p class="lede soft rv" style="--d:3.4s">Today, we celebrate that beautiful beginning.</p>
+        </div>
+        <figure class="cine rv" style="--d:.8s">
+          <img src="assets/eyes.png" alt="Dark brown eyes framed by a pink scarf" draggable="false" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- 04 · A Smile Worth Celebrating (the ASCII engine lives here) -->
+    <section class="page p4" data-title="A Smile Worth Celebrating" data-scene="bloom" aria-label="Page 4">
+      <div class="bg"></div><canvas class="fx"></canvas>
+      <canvas id="portrait" aria-label="An animated portrait drawn with ASCII characters"></canvas>
+      <div class="content split main-p4">
+        <figure class="gallery rv" style="--d:.4s">
+          <div class="glowpulse"></div>
+          <div class="ph zoom"><img src="assets/portrait.jpeg" alt="The birthday star smiling" draggable="false" /></div>
+        </figure>
+        <div class="copy">
+          <h2 class="big" data-split="words" style="--base:.9s">A Smile Worth<br>Celebrating</h2>
+          <p class="lede rv" style="--d:2s">Some smiles don't need a reason. Yours quietly changes the mood of every room it walks into, making ordinary days softer and hard days lighter.</p>
+          <p class="pull rv" style="--d:3s">Keep smiling. The world is brighter for it.</p>
+          <button class="ghost rv" id="asciiOn" type="button" style="--d:3.6s">Turn her smile into light</button>
+        </div>
+      </div>
+      <div class="ascii-actions">
+        <p>Move your cursor. Her eyes will follow you.</p>
+        <button class="ghost" id="asciiOff" type="button">Back to the photo</button>
+      </div>
+    </section>
+
+    <!-- 05 · A World Of Happiness -->
+    <section class="page p5" data-title="A World Of Happiness" data-scene="confetti" aria-label="Page 5">
+      <div class="bg"></div><canvas class="fx"></canvas>
+      <svg class="bunting" id="bunting" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="balloons" id="balloons5" aria-hidden="true"></div>
+      <div class="content center">
+        <h2 class="big" data-split="words" style="--base:.6s">May Your World<br>Always Be Filled<br>With Happiness!</h2>
+        <p class="lede rv" style="--d:2.4s">Laughter that lasts, days that glow, and a heart that is always full.</p>
+      </div>
+    </section>
+
+    <!-- 06 · Special Wishes -->
+    <section class="page p6" data-title="Special Wishes" data-scene="embers" aria-label="Page 6">
+      <div class="bg"></div><canvas class="fx"></canvas>
+      <div class="content center">
+        <h2 class="mid rv" style="--d:.2s">Special Wishes For You</h2>
+        <div class="cards">
+          <article class="card" style="--i:0"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><h3>Joy</h3><p>May every morning greet you with a reason to smile.</p></article>
+          <article class="card" style="--i:1"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg><h3>Love</h3><p>May you always be surrounded by people who cherish you.</p></article>
+          <article class="card" style="--i:2"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><h3>Success</h3><p>May your hard work turn into victories you are proud of.</p></article>
+          <article class="card" style="--i:3"><svg viewBox="0 0 24 24"><path d="M12 22V10M12 10c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg><h3>Health</h3><p>Strong, well and full of energy for everything you love.</p></article>
+          <article class="card" style="--i:4"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><h3>Peace</h3><p>May your heart stay calm, even when life gets loud.</p></article>
+          <article class="card" style="--i:5"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.5 6.5l2 2M15.5 15.5l2 2M17.5 6.5l-2 2M8.5 15.5l-2 2"/><circle cx="12" cy="12" r="1.5"/></svg><h3>Magic</h3><p>And may this year be full of beautiful surprises.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · Dreams & Memories -->
+    <section class="page p7" data-title="Dreams &amp; Memories" data-scene="stars" aria-label="Page 7">
+      <div class="bg"></div><canvas class="fx"></canvas>
+      <div class="content center">
+        <h2 class="mid rv" style="--d:.2s">For the dreams you chase and the memories you make</h2>
+        <div class="trio">
+          <figure class="polaroid left rv" style="--d:.7s"><img src="assets/eyes.png" alt="Dark brown eyes framed by a pink scarf" draggable="false" /><figcaption>Dreams</figcaption></figure>
+          <div class="medal rv" style="--d:.4s">
+            <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0"/></defs><text><textPath href="#circ">dreams • success • happiness • memories • dreams • success • happiness • memories •</textPath></text></svg>
+            <figure class="ph circle"><img src="assets/portrait.jpeg" alt="The birthday star" draggable="false" /></figure>
+          </div>
+          <figure class="polaroid right rv" style="--d:.9s"><img src="assets/queen.jpeg" alt="A sweet selfie with a Queen sticker" draggable="false" /><figcaption>Memories</figcaption></figure>
+        </div>
+        <div class="notes">
+          <p class="rv" style="--d:1.5s"><b>Dream big.</b> You are capable of more than you know.</p>
+          <p class="rv" style="--d:1.7s"><b>Keep rising.</b> Every step carries you somewhere wonderful.</p>
+          <p class="rv" style="--d:1.9s"><b>Find joy</b> in the smallest of moments.</p>
+          <p class="rv" style="--d:2.1s"><b>Remember</b> today with a smile.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · A Heartfelt Message -->
+    <section class="page p8" data-title="A Heartfelt Message" data-scene="fireflies" aria-label="Page 8">
+      <div class="bg"></div><canvas class="fx"></canvas>
+      <div class="content center">
+        <article class="letter">
+          <p class="ln" style="--d:.6s">Dear Babeyy 🥹,</p>
+          <p class="ln" style="--d:2.2s">I hope today finds you wrapped in laughter and love.</p>
+          <p class="ln" style="--d:3.8s">You have a rare way of making people feel seen,</p>
+          <p class="ln" style="--d:5.4s">and a smile that turns ordinary moments into memories.</p>
+          <p class="ln" style="--d:7s">Whatever this new year holds, I hope it is gentle with you,</p>
+          <p class="ln" style="--d:8.6s">generous to your dreams, and full of days you never want to end.</p>
+          <p class="ln" style="--d:10.2s">Never forget how loved you are.</p>
+          <p class="ln sign" style="--d:11.8s">Happy Birthday, with all my love</p>
+          <span class="seal rv" style="--d:12.8s">&hearts;</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09 · Make A Wish -->
+    <section class="page p9" data-title="Make A Wish" data-scene="wish" aria-label="Page 9">
+      <div class="bg"></div><canvas class="fx"></canvas>
+      <div class="content center">
+        <h2 class="big sm" data-split="words" style="--base:.4s">Close Your Eyes,<br>Make A Wish!</h2>
+        <div class="cake" id="cake">
+          <svg viewBox="0 0 400 330" role="img" aria-label="A birthday cake with five lit candles">
+            <defs>
+              <linearGradient id="pk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff8db4"/><stop offset="1" stop-color="#d92b68"/></linearGradient>
+              <linearGradient id="pk2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffb3cc"/><stop offset="1" stop-color="#ee5a8f"/></linearGradient>
+              <linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#b8893b"/><stop offset=".5" stop-color="#f6dd9b"/><stop offset="1" stop-color="#b8893b"/></linearGradient>
+              <radialGradient id="fl" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff8dc"/><stop offset=".45" stop-color="#ffc857"/><stop offset="1" stop-color="#ff7a2f"/></radialGradient>
+              <radialGradient id="hl"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="200" cy="312" rx="185" ry="14" fill="url(#gd)"/>
+            <rect x="60" y="205" width="280" height="102" rx="16" fill="url(#pk)"/>
+            <rect x="60" y="205" width="280" height="22" rx="11" fill="#fff4ec"/>
+            <g fill="#fff4ec"><rect x="82" y="215" width="16" height="34" rx="8"/><rect x="132" y="215" width="16" height="24" rx="8"/><rect x="192" y="215" width="16" height="40" rx="8"/><rect x="252" y="215" width="16" height="28" rx="8"/><rect x="302" y="215" width="16" height="36" rx="8"/></g>
+            <g fill="#f6dd9b"><circle cx="90" cy="280" r="4"/><circle cx="140" cy="268" r="3"/><circle cx="200" cy="284" r="4"/><circle cx="262" cy="270" r="3"/><circle cx="312" cy="282" r="4"/></g>
+            <rect x="105" y="138" width="190" height="72" rx="14" fill="url(#pk2)"/>
+            <rect x="105" y="138" width="190" height="20" rx="10" fill="#fff4ec"/>
+            <g fill="#fff4ec"><rect x="124" y="148" width="14" height="28" rx="7"/><rect x="176" y="148" width="14" height="20" rx="7"/><rect x="232" y="148" width="14" height="32" rx="7"/><rect x="268" y="148" width="14" height="22" rx="7"/></g>
+            <path d="M105 198h190" stroke="url(#gd)" stroke-width="4"/>
+            <g class="candles">
+              <g class="cd" style="--k:0"><circle class="halo" cx="140" cy="100" r="28" fill="url(#hl)"/><rect x="135" y="108" width="10" height="34" rx="3" fill="#fff4ec"/><path d="M135 118l10-5M135 128l10-5M135 138l10-5" stroke="#ee5a8f" stroke-width="3"/><path class="flame" d="M140 84c7 8 8 15 0 22-8-7-7-14 0-22z" fill="url(#fl)"/></g>
+              <g class="cd" style="--k:1"><circle class="halo" cx="170" cy="92" r="28" fill="url(#hl)"/><rect x="165" y="100" width="10" height="38" rx="3" fill="#fff4ec"/><path d="M165 110l10-5M165 120l10-5M165 130l10-5" stroke="#f6c36a" stroke-width="3"/><path class="flame" d="M170 76c7 8 8 15 0 22-8-7-7-14 0-22z" fill="url(#fl)"/></g>
+              <g class="cd" style="--k:2"><circle class="halo" cx="200" cy="88" r="28" fill="url(#hl)"/><rect x="195" y="96" width="10" height="42" rx="3" fill="#fff4ec"/><path d="M195 106l10-5M195 116l10-5M195 126l10-5" stroke="#ee5a8f" stroke-width="3"/><path class="flame" d="M200 72c7 8 8 15 0 22-8-7-7-14 0-22z" fill="url(#fl)"/></g>
+              <g class="cd" style="--k:3"><circle class="halo" cx="230" cy="92" r="28" fill="url(#hl)"/><rect x="225" y="100" width="10" height="38" rx="3" fill="#fff4ec"/><path d="M225 110l10-5M225 120l10-5M225 130l10-5" stroke="#f6c36a" stroke-width="3"/><path class="flame" d="M230 76c7 8 8 15 0 22-8-7-7-14 0-22z" fill="url(#fl)"/></g>
+              <g class="cd" style="--k:4"><circle class="halo" cx="260" cy="100" r="28" fill="url(#hl)"/><rect x="255" y="108" width="10" height="34" rx="3" fill="#fff4ec"/><path d="M255 118l10-5M255 128l10-5M255 138l10-5" stroke="#ee5a8f" stroke-width="3"/><path class="flame" d="M260 84c7 8 8 15 0 22-8-7-7-14 0-22z" fill="url(#fl)"/></g>
+            </g>
+            <g class="smoke" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M140 96c-6-10 6-16 0-28"/><path d="M170 88c-6-10 6-16 0-28"/><path d="M200 84c-6-10 6-16 0-28"/><path d="M230 88c-6-10 6-16 0-28"/><path d="M260 96c-6-10 6-16 0-28"/></g>
+          </svg>
+        </div>
+        <p class="lede rv wishmsg" id="wishmsg" style="--d:1.6s">Hold your wish in your heart, then blow out the candles.</p>
+        <button class="cta small" id="blow" type="button"><span>Blow Out The Candles</span></button>
+      </div>
+    </section>
+
+    <!-- 10 · Happy Birthday! -->
+    <section class="page p10" data-title="Happy Birthday!" data-scene="fireworks" aria-label="Page 10">
+      <div class="bg"></div><canvas class="fx"></canvas>
+      <div class="balloons" id="balloons10" aria-hidden="true"></div>
+      <div class="content center">
+        <h1 class="finale" aria-label="Happy Birthday!"><span class="row" data-chars>HAPPY</span><span class="row" data-chars>BIRTHDAY!</span></h1>
+        <div class="finale-photo rv" style="--d:1.4s">
+          <div class="sunburst"></div>
+          <figure class="ph circle gold"><img src="assets/portrait.jpeg" alt="The birthday star, smiling" draggable="false" /></figure>
+        </div>
+        <p class="lede rv" style="--d:2.4s">Babeyy 😘, may this year be your most beautiful one yet. You are loved, you are celebrated, and today the whole world is smiling with you.</p>
+        <button class="cta" id="replay" type="button"><span>Replay The Surprise</span></button>
+      </div>
+    </section>
+  </main>
+
+  <div id="flash" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Page navigation">
+    <button class="nbtn" id="prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Previous</span></button>
+    <div class="mid-nav">
+      <div class="counter" aria-live="polite"><b id="cur">01</b><i>/</i><span id="tot">10</span></div>
+      <div class="ptitle" id="ptitle">A Special Surprise</div>
+    </div>
+    <button class="nbtn next" id="next" type="button" aria-label="Next page"><span id="nextLabel">Next</span><svg viewBox="0 0 24 24" id="nextIcon"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1"><i id="bar"></i></div>
+  </nav>
+
+  <div id="toast" hidden></div>
+
+  <script src="portrait.js"></script>
+  <!-- The fixed birthday photo, embedded as data so the ASCII engine can read its pixels
+       (created by tools/embed-photo.js). It also works if index.html is opened by double-click. -->
+  <script src="my-portrait.js" onerror="this.remove()"></script>
+  <script src="animated-ascii.js"></script>
+  <script src="fx.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

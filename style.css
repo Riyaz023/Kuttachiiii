@@ -1,0 +1,31 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #050506;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body[data-theme="paper"] { background: #f2f2f2; }
+
+/* The ASCII portrait canvas lives inside page 4 (see site.css) */
+#portrait { position: fixed; inset: 0; display: block; cursor: crosshair; }
+
+#toast[hidden] { display: none; }
+
+#toast {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  max-width: min(640px, 92vw);
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: rgba(20, 20, 20, 0.88);
+  color: #eee;
+  font: 13px/1.5 ui-monospace, Menlo, monospace;
+}
+#toast pre { margin-top: 8px; padding: 8px; background: #000; border-radius: 6px; white-space: pre-wrap; user-select: text; }
